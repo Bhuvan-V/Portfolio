@@ -176,6 +176,74 @@ nav .links a:hover{background:var(--soft)}
 </section>
 
 <style>
+.es .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,64px);align-items:start}
+.es .kick{color:var(--red);font-weight:600;margin:0 0 12px}
+.es h2{margin-bottom:18px}
+.es p{color:var(--mute);max-width:34em}
+.es p strong{color:var(--ink)}
+.es .chips li{border:1px solid var(--line)}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.vid{margin:0;border-radius:16px;overflow:hidden;background:#0e1117;box-shadow:0 14px 40px rgb(0 0 0/.16);display:flex;flex-direction:column}
+.vid.big{grid-column:1/-1}
+.vid img{display:block;width:100%;aspect-ratio:2.4;object-fit:contain;background:#0e1117}
+.vid.big img{aspect-ratio:auto}
+.vid figcaption{color:#c9c1bc;font-size:14px;padding:10px 14px 12px;margin-top:auto}
+.vid img{cursor:zoom-in}
+#lb{border:0;padding:0;background:transparent;max-width:min(1400px,94vw);width:100%}
+#lb::backdrop{background:rgb(0 0 0/.85)}
+#lb img{display:block;width:100%;border-radius:12px;cursor:zoom-out}
+#lb p{color:#eee;text-align:center;font-size:14px;margin:10px 0 0}
+@media(max-width:520px){.gal{grid-template-columns:1fr}}
+.en{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden;margin-top:22px}
+.en div{background:var(--card);padding:18px}
+.en b{display:block;font:800 clamp(34px,4vw,52px)/1 "Sofia Sans Condensed",sans-serif}
+.en div:first-child b{color:var(--red)}
+.en span{font-size:14px;color:var(--mute)}
+.flow{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow li{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+.flow li:not(:last-child)::after{content:"→";margin-left:10px;color:var(--red)}
+.flow li:last-child{background:var(--red);color:#fff}
+.th{margin-top:22px;display:grid;gap:8px}
+.th div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:15px}
+.th b{font-weight:600}
+@media(max-width:860px){.es .wrap{grid-template-columns:1fr}.en{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band es" id="esp32">
+  <div class="wrap">
+    <div>
+      <div class="gal">
+        <figure class="vid big"><img src="esp32-shot2.jpg" alt="Dashboard showing ML anomaly detected and a large increase in light" loading="lazy"><figcaption>Flashlight test: the model flags an anomaly while the rule detector reports a large increase in light.</figcaption></figure>
+        <figure class="vid"><img src="esp32-shot1.jpg" alt="Dashboard header with ESP32 connected and current temperature, humidity and light" loading="lazy"><figcaption>Live readings from the ESP32.</figcaption></figure>
+        <figure class="vid"><img src="esp32-shot3.jpg" alt="Chart of the Isolation Forest score over time with a spike" loading="lazy"><figcaption>Isolation Forest score history.</figcaption></figure>
+      </div>
+      <dialog id="lb"><img alt=""><p>Click or press Esc to close</p></dialog>
+      <div class="en">
+        <div><b>3</b><span>sensors: temperature, humidity, light</span></div>
+        <div><b>8</b><span>ML input features</span></div>
+        <div><b>2</b><span>detection layers</span></div>
+        <div><b>120</b><span>readings per hour</span></div>
+      </div>
+      <ol class="flow"><li>DHT22 + LDR</li><li>ESP32</li><li>Python logger</li><li>Features + scaler</li><li>Isolation Forest + rules</li><li>Live dashboard</li></ol>
+    </div>
+    <div>
+      <p class="kick">Featured project · 2026 · IoT and machine learning</p>
+      <h2>An ESP32 monitor that spots unusual conditions</h2>
+      <p>Raw sensor readings don't tell you when a combination of values is unusual. I built a low-cost system where an <strong>ESP32 with a DHT22 and an LDR</strong> streams temperature, humidity and light over USB serial at 115200 baud. A Python logger timestamps every reading and stores it as CSV.</p>
+      <p>Each reading becomes <strong>8 features</strong>: 3 raw values, 3 changes from the previous reading, and 2 time-of-day features. They are standardized and scored by an <strong>unsupervised Isolation Forest</strong>, since no labelled anomaly data was available. A separate rule-based detector flags sudden jumps, which keeps a big physical change apart from a statistical anomaly.</p>
+      <p>In live tests, covering the LDR registered as a large light change, while shining a phone flashlight on it pushed the model to flag an anomaly before it settled back to normal.</p>
+      <div class="th">
+        <div><span>Light change threshold</span><b>500 ADC units</b></div>
+        <div><span>Temperature change threshold</span><b>2 °C</b></div>
+        <div><span>Humidity change threshold</span><b>5 points</b></div>
+      </div>
+      <p style="margin-top:20px">Team project with Rathish P P.</p>
+      <ul class="chips"><li>ESP32</li><li>DHT22</li><li>Python</li><li>scikit-learn</li><li>Isolation Forest</li><li>Streamlit</li></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.more{border-top:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
 .proj:hover{transform:translateY(-4px);border-color:var(--red)}
@@ -188,7 +256,7 @@ nav .links a:hover{background:var(--soft)}
 .proj .live{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;align-self:flex-start}
 .proj .live:hover{background:#e63d12}
 </style>
-<section class="band">
+<section class="band more">
   <div class="wrap">
     <h2>More things I've built</h2>
     <div class="grid" id="projects"></div>
@@ -274,7 +342,6 @@ footer.band{padding-block:26px}
 <script>
 {
 const P=[
- {t:"ESP32 Environmental Monitoring",y:"2026",k:"IoT · ML",d:"A low-cost ESP32 system that captures real-time temperature, humidity and light readings. Unsupervised Isolation Forest flags abnormal readings without labelled data, shown live on a Streamlit dashboard.",c:["ESP32","Python","Isolation Forest","Streamlit"],a:"wave"},
  {t:"Student Discussion Platform",y:"2025",k:"Full-stack web",d:"A Reddit-style platform where university students ask, answer and discuss academic queries in subject-based communities, with authentication, posts, comments, upvotes, saved posts, profiles and search.",c:["HTML","CSS","JavaScript","Full-stack"],a:"chat"},
  {t:"Epilepsy Drift Detection",y:"2025",k:"ML · EEG",d:"Online clustering over EEG data to detect drift patterns linked to epileptic activity, with a graphical dashboard that plots threshold signals and drift patterns.",c:["Python","Online clustering","Dashboards"],a:"eeg"}
 ];
@@ -291,7 +358,11 @@ const Q=[["Share powered by solar",13,49,"%",100],["Daily bill",67,42.1,"₹",67
 const f=(v,u)=>u=="₹"?"₹"+v:v+u;
 document.getElementById('cmp').innerHTML=Q.map(([n,a,b,u,mx])=>`<div class="m"><span>${n}</span><div class="r"><div class="t"><i class="u" style="width:${Math.max(a/mx*100,1.5)}%"></i></div><b>${f(a,u)}</b></div><div class="r"><div class="t"><i class="q" style="width:${b/mx*100}%"></i></div><b>${f(b,u)}</b></div></div>`).join('');
 
-const S=[["Programming",["Python","SQL (MySQL)"]],["Web development",["HTML","CSS","JavaScript"]],["ML and data",["Isolation Forest","Online clustering","PSNR / SSIM","Streamlit dashboards"]],["Quantum and backend",["Qiskit","Qiskit Aer","Flask","pytest"]],["Tools",["Git & GitHub","ESP32","Claude","ChatGPT"]]];
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.vid img').forEach(im=>im.addEventListener('click',()=>{li.src=im.src;li.alt=im.alt;try{lb.showModal()}catch(e){}}));
+lb.addEventListener('click',()=>lb.close());
+
+const S=[["Programming",["Python","SQL (MySQL)"]],["Web development",["HTML","CSS","JavaScript"]],["ML and data",["scikit-learn","Isolation Forest","Online clustering","PSNR / SSIM","Streamlit dashboards"]],["Quantum and backend",["Qiskit","Qiskit Aer","Flask","pytest"]],["Tools",["Git & GitHub","ESP32","Claude","ChatGPT"]]];
 document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const C=[["Social Networks (Elite, 12-week course)","NPTEL, IIT Madras","Oct 2026"],["Networking Basics","Cisco Networking Academy","Sep 2026"],["Explore Machine Learning using Python","Infosys Springboard","Sep 2026"],["Complete UNIX & Linux OS Fundamentals","Infosys Springboard","Feb 2026"],["Generative AI in Action","IBM SkillsBuild","Feb 2026"]];
