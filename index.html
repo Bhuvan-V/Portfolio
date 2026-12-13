@@ -122,6 +122,60 @@ nav .links a:hover{background:var(--soft)}
 </section>
 
 <style>
+.qe{background:var(--soft)}
+.qe .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.qe .kick{color:var(--red);font-weight:600;margin:0 0 12px}
+.qe h2{margin-bottom:18px}
+.qe p{color:var(--mute);max-width:34em}
+.qe p strong{color:var(--ink)}
+.qe .chips li{border:1px solid var(--line);background:var(--card)}
+.qe .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.qn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--line);border-radius:18px;overflow:hidden}
+.qn div{background:var(--card);padding:clamp(18px,3vw,28px)}
+.qn b{display:block;font:800 clamp(40px,5.5vw,66px)/1 "Sofia Sans Condensed",sans-serif}
+.qn div:first-child b{color:var(--red)}
+.qn span{font-size:14px;color:var(--mute)}
+.cmp{margin-top:26px;background:var(--card);border-radius:18px;padding:clamp(18px,3vw,26px)}
+.cmp h3{font-size:22px;margin-bottom:4px}
+.cmp .k{display:flex;gap:16px;font-size:14px;color:var(--mute);margin-bottom:6px;flex-wrap:wrap}
+.cmp .k i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.cmp .m{margin-top:14px}
+.cmp .m>span{font-weight:600;font-size:15px}
+.cmp .r{display:grid;grid-template-columns:minmax(0,1fr) 4.6em;align-items:center;gap:10px;margin-top:6px;font-size:14px}
+.cmp .t{height:20px;border-radius:5px;background:var(--soft)}
+.cmp .t i{display:block;height:100%;border-radius:5px}
+.cmp .r b{text-align:right;font-weight:600}
+.cmp .u{background:#8a817c}.cmp .q{background:var(--red)}
+@media(max-width:860px){.qe .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band qe" id="qenergy">
+  <div class="wrap">
+    <div>
+      <p class="kick">Featured project · 2026 · Quantum computing</p>
+      <h2>Q-Energy: scheduling home appliances with Grover's search</h2>
+      <p>A home runs a washing machine, dishwasher, water heater and EV charger once a day, each in one of four time slots. Running them at the wrong time raises the bill, causes power peaks and adds CO₂. That gives <strong>256 possible daily plans</strong>, and only <strong>3</strong> keep the bill under ₹45 and the peak under 4 kW.</p>
+      <p>I encoded every plan on <strong>8 qubits</strong> and built an oracle that marks the good plans plus a diffuser that amplifies them, in Qiskit on the Aer simulator, as a hybrid quantum-classical design. A 4-step web app lets anyone set their limits and watch the search run. 18 automated tests check the maths, oracle, diffuser and API.</p>
+      <p>Team project with S Karthikeyan.</p>
+      <ul class="chips"><li>Qiskit</li><li>Qiskit Aer</li><li>Python</li><li>Flask</li><li>JavaScript</li><li>pytest</li></ul>
+      <div class="cta"><a class="btn p" href="https://q-energy-quantum.vercel.app/">View live site ↗</a></div>
+    </div>
+    <div>
+      <div class="qn">
+        <div><b>7</b><span>Grover rounds, against about 85 random guesses</span></div>
+        <div><b>99.5%</b><span>of 1,000 simulator runs found a good plan (theory 99.7%)</span></div>
+        <div><b>₹747</b><span>saved per month against the usual routine</span></div>
+        <div><b>982 kg</b><span>less CO₂ per year</span></div>
+      </div>
+      <div class="cmp">
+        <h3>Quantum plan against the usual routine</h3>
+        <div class="k"><span><i class="u"></i>Usual routine</span><span><i class="q"></i>Q-Energy plan</span></div>
+        <div id="cmp"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
 .proj{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s}
 .proj:hover{transform:translateY(-4px);border-color:var(--red)}
@@ -221,7 +275,6 @@ footer.band{padding-block:26px}
 {
 const P=[
  {t:"ESP32 Environmental Monitoring",y:"2026",k:"IoT · ML",d:"A low-cost ESP32 system that captures real-time temperature, humidity and light readings. Unsupervised Isolation Forest flags abnormal readings without labelled data, shown live on a Streamlit dashboard.",c:["ESP32","Python","Isolation Forest","Streamlit"],a:"wave"},
- {t:"Grover's Search for Energy Conservation",y:"2026",k:"Quantum",d:"Grover's quantum search inside an energy-conservation app to locate target entries in an unstructured search space, using amplitude amplification: about √N queries against N for classical linear search.",c:["Quantum computing","Python"],a:"amp",u:"https://q-energy-quantum.vercel.app/"},
  {t:"Student Discussion Platform",y:"2025",k:"Full-stack web",d:"A Reddit-style platform where university students ask, answer and discuss academic queries in subject-based communities, with authentication, posts, comments, upvotes, saved posts, profiles and search.",c:["HTML","CSS","JavaScript","Full-stack"],a:"chat"},
  {t:"Epilepsy Drift Detection",y:"2025",k:"ML · EEG",d:"Online clustering over EEG data to detect drift patterns linked to epileptic activity, with a graphical dashboard that plots threshold signals and drift patterns.",c:["Python","Online clustering","Dashboards"],a:"eeg"}
 ];
@@ -234,7 +287,11 @@ const art={
 };
 document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj">${art[p.a]}<div class="y"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul class="chips">${p.c.map(c=>`<li>${c}</li>`).join('')}</ul>${p.u?`<a class="live" href="${p.u}">View live site ↗</a>`:''}</article>`).join('');
 
-const S=[["Programming",["Python","SQL (MySQL)"]],["Web development",["HTML","CSS","JavaScript"]],["ML and data",["Isolation Forest","Online clustering","PSNR / SSIM","Streamlit dashboards"]],["Tools",["Git & GitHub","ESP32","Claude","ChatGPT"]]];
+const Q=[["Share powered by solar",13,49,"%",100],["Daily bill",67,42.1,"₹",67],["Peak power",5.5,3.5," kW",5.5],["CO₂ per day",6.17,3.48," kg",6.17]];
+const f=(v,u)=>u=="₹"?"₹"+v:v+u;
+document.getElementById('cmp').innerHTML=Q.map(([n,a,b,u,mx])=>`<div class="m"><span>${n}</span><div class="r"><div class="t"><i class="u" style="width:${Math.max(a/mx*100,1.5)}%"></i></div><b>${f(a,u)}</b></div><div class="r"><div class="t"><i class="q" style="width:${b/mx*100}%"></i></div><b>${f(b,u)}</b></div></div>`).join('');
+
+const S=[["Programming",["Python","SQL (MySQL)"]],["Web development",["HTML","CSS","JavaScript"]],["ML and data",["Isolation Forest","Online clustering","PSNR / SSIM","Streamlit dashboards"]],["Quantum and backend",["Qiskit","Qiskit Aer","Flask","pytest"]],["Tools",["Git & GitHub","ESP32","Claude","ChatGPT"]]];
 document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const C=[["Social Networks (Elite, 12-week course)","NPTEL, IIT Madras","Oct 2026"],["Networking Basics","Cisco Networking Academy","Sep 2026"],["Explore Machine Learning using Python","Infosys Springboard","Sep 2026"],["Complete UNIX & Linux OS Fundamentals","Infosys Springboard","Feb 2026"],["Generative AI in Action","IBM SkillsBuild","Feb 2026"]];
