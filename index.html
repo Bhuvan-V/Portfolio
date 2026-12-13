@@ -131,6 +131,8 @@ nav .links a:hover{background:var(--soft)}
 .proj svg{width:100%;height:auto;display:block;margin-bottom:4px}
 .proj .chips{margin-top:auto}
 .proj .chips li{border-color:var(--line)}
+.proj .live{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;align-self:flex-start}
+.proj .live:hover{background:#e63d12}
 </style>
 <section class="band">
   <div class="wrap">
@@ -219,7 +221,7 @@ footer.band{padding-block:26px}
 {
 const P=[
  {t:"ESP32 Environmental Monitoring",y:"2026",k:"IoT · ML",d:"A low-cost ESP32 system that captures real-time temperature, humidity and light readings. Unsupervised Isolation Forest flags abnormal readings without labelled data, shown live on a Streamlit dashboard.",c:["ESP32","Python","Isolation Forest","Streamlit"],a:"wave"},
- {t:"Grover's Search for Energy Conservation",y:"2026",k:"Quantum",d:"Grover's quantum search inside an energy-conservation app to locate target entries in an unstructured search space, using amplitude amplification: about √N queries against N for classical linear search.",c:["Quantum computing","Python"],a:"amp"},
+ {t:"Grover's Search for Energy Conservation",y:"2026",k:"Quantum",d:"Grover's quantum search inside an energy-conservation app to locate target entries in an unstructured search space, using amplitude amplification: about √N queries against N for classical linear search.",c:["Quantum computing","Python"],a:"amp",u:"https://q-energy-quantum.vercel.app/"},
  {t:"Student Discussion Platform",y:"2025",k:"Full-stack web",d:"A Reddit-style platform where university students ask, answer and discuss academic queries in subject-based communities, with authentication, posts, comments, upvotes, saved posts, profiles and search.",c:["HTML","CSS","JavaScript","Full-stack"],a:"chat"},
  {t:"Epilepsy Drift Detection",y:"2025",k:"ML · EEG",d:"Online clustering over EEG data to detect drift patterns linked to epileptic activity, with a graphical dashboard that plots threshold signals and drift patterns.",c:["Python","Online clustering","Dashboards"],a:"eeg"}
 ];
@@ -230,7 +232,7 @@ const art={
  chat:`<svg viewBox="0 0 300 90"><rect x="4" y="6" width="170" height="34" rx="10" fill="${G}"/><rect x="18" y="18" width="110" height="10" rx="5" fill="${M}" opacity=".5"/><rect x="110" y="48" width="186" height="34" rx="10" fill="${R}"/><rect x="124" y="60" width="130" height="10" rx="5" fill="#fff" opacity=".85"/><path d="M40 52 l8 -10 l8 10z" fill="${R}"/><text x="38" y="74" font-size="14" font-weight="700" fill="${M}">128</text></svg>`,
  eeg:`<svg viewBox="0 0 300 90"><line x1="0" y1="30" x2="300" y2="30" stroke="${R}" stroke-dasharray="5 5" stroke-width="1.5"/><path d="M0 60 l15 -6 l10 10 l12 -14 l10 12 l14 -8 l12 6 l14 -10 l10 12 l14 -4 l10 -30 l8 50 l10 -46 l8 40 l12 -20 l14 6 l12 -8 l14 10 l12 -6 l14 4 l14 -8 l14 6 l14 -2" fill="none" stroke="${M}" stroke-width="2.2" stroke-linejoin="round"/><rect x="140" y="8" width="44" height="78" rx="6" fill="${R}" opacity=".12"/></svg>`
 };
-document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj">${art[p.a]}<div class="y"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul class="chips">${p.c.map(c=>`<li>${c}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('projects').innerHTML=P.map(p=>`<article class="proj">${art[p.a]}<div class="y"><span>${p.k}</span><span>${p.y}</span></div><h3>${p.t}</h3><p>${p.d}</p><ul class="chips">${p.c.map(c=>`<li>${c}</li>`).join('')}</ul>${p.u?`<a class="live" href="${p.u}">View live site ↗</a>`:''}</article>`).join('');
 
 const S=[["Programming",["Python","SQL (MySQL)"]],["Web development",["HTML","CSS","JavaScript"]],["ML and data",["Isolation Forest","Online clustering","PSNR / SSIM","Streamlit dashboards"]],["Tools",["Git & GitHub","ESP32","Claude","ChatGPT"]]];
 document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
